@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rectangle Area Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        padding: 20px;
+        background-color: #f0f8ff;
+        max-width: 400px;
+      }
+      h2 {
+        text-align: center;
+      }
+      label {
+        font-weight: bold;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Rectangle Area Calculator</h2>
+
+    <label for="length">Length:</label>
+    <input type="number" id="length" placeholder="Enter length" required />
+
+    <label for="width">Width (default is 10):</label>
+    <input type="number" id="width" placeholder="Enter width (optional)" />
+
+    <button onclick="calculateArea()">Calculate Area</button>
+
+    <div id="result"></div>
+
+    <script>
+      function calculateArea() {
+        const length = parseFloat(document.getElementById("length").value);
+        let width = parseFloat(document.getElementById("width").value);
+
+        if (isNaN(length)) {
+          document.getElementById("result").innerText =
+            "Please enter a valid length.";
+          return;
+        }
+
+        if (isNaN(width)) {
+          width = 10; // default width
+        }
+
+        const area = length * width;
+        document.getElementById("result").innerText = "Area: " + area;
+      }
+    </script>
+  </body>
+</html>
